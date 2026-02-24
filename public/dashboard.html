@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Nineleaps Talent Acquisition Portal</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- FontAwesome Icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+<!-- TOP NAVBAR -->
+<div class="topbar">
+
+  <div class="left-top">
+    <button id="toggleSidebar"></button>
+    <img src="asserts/images.jpeg" class="logo">
+    <h2>Nineleaps Talent Acquisition Command Center</h2>
+  </div>
+
+  <div class="right-top">
+    <i class="fas fa-bell notification"></i>
+
+    <div class="profile">
+      <span id="profileToggle">👤 Admin ▾</span>
+      <div class="dropdown" id="profileMenu">
+        <p>My Profile</p>
+        <p>Settings</p>
+        <p onclick="logout()">Logout</p>
+      </div>
+    </div>
+
+    <button id="themeToggle">🌙</button>
+  </div>
+
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <ul>
+      <li onclick="loadSection('dashboard',this)">📊 Dashboard Overview</li>
+      <li onclick="loadSection('college',this)">🎓 Campus Performance</li>
+      <li onclick="loadSection('pipeline',this)">👥 Candidate Pipeline</li>
+      <li onclick="loadSection('jobs',this)">💼 Job Market Demand</li>
+      <li onclick="loadSection('forecast',this)">📈 Forecasting & Insights</li>
+      <li onclick="loadSection('admin',this)">⚙️ Admin Controls</li>
+    </ul>
+  </div>
+
+  <!-- CONTENT AREA -->
+  <div class="content" id="content-area">
+    <h3>Welcome to Nineleaps Hiring Analytics</h3>
+    <p>Select a module from the left panel.</p>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
