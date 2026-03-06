@@ -1,6 +1,7 @@
 const express = require("express");
 const path = require("path");
 const { google } = require("googleapis");
+const { exec } = require("child_process");   
 
 const app = express();
 
@@ -12,7 +13,7 @@ const PORT = 3000;
 /* =========================
    GOOGLE SHEETS SETUP
 ========================= */
-console.log("🔥🔥 THIS IS THE ACTIVE SERVER FILE 🔥🔥");
+console.log("THIS IS THE ACTIVE SERVER FILE ");
 
 const auth = new google.auth.GoogleAuth({
   keyFile: path.join(__dirname, "credentials.json"),
@@ -48,7 +49,7 @@ app.get("/dashboard-data", async (req, res) => {
 
     const response = await sheets.spreadsheets.values.get({
       spreadsheetId: SPREADSHEET_ID,
-      range: "stage_tracking!A2:O1000",
+      range: "stage_tracking!A2:O2000",
     });
 
     const rows = response.data.values || [];
@@ -70,17 +71,66 @@ app.get("/dashboard-data", async (req, res) => {
     let r1Conversion = testPass > 0 ? ((r1Pass / testPass) * 100).toFixed(1) : 0;
     let r2Conversion = r1Pass > 0 ? ((r2Pass / r1Pass) * 100).toFixed(1) : 0;
 
-    res.json({
-      total,
-      testPass,
-      r1Pass,
-      r2Pass,
-      offers,
-      offerRate,
-      r1Conversion,
-      r2Conversion
-    });
+// =====================
+// EXTRA ANALYTICS
+// =====================
 
+let totalTime = 0;
+let offerCountForTime = 0;
+let monthlyOffers = {};
+let collegeOffers = {};
+
+rows.forEach(row => {
+
+  const college = row[3];
+  const testDate = row[8];
+  const offerDate = row[14];
+  const offerStatus = row[13];
+
+  // Avg Time to Hire
+  if (offerStatus === "Offered" && testDate && offerDate) {
+    const t1 = new Date(testDate);
+    const t2 = new Date(offerDate);
+
+    const diff = (t2 - t1) / (1000 * 60 * 60 * 24);
+    if (!isNaN(diff)) {
+      totalTime += diff;
+      offerCountForTime++;
+    }
+  }
+
+  // Monthly Offers
+  if (offerStatus === "Offered" && offerDate) {
+    const month = new Date(offerDate).toLocaleString("default", { month: "short" });
+    if (!monthlyOffers[month]) monthlyOffers[month] = 0;
+    monthlyOffers[month]++;
+  }
+
+  // College Offers
+  if (offerStatus === "Offered") {
+    if (!collegeOffers[college]) collegeOffers[college] = 0;
+    collegeOffers[college]++;
+  }
+
+});
+
+let avgTimeToHire = offerCountForTime > 0
+  ? Math.round(totalTime / offerCountForTime)
+  : 0;
+
+res.json({
+  total,
+  testPass,
+  r1Pass,
+  r2Pass,
+  offers,
+  offerRate,
+  r1Conversion,
+  r2Conversion,
+  avgTimeToHire,
+  monthlyOffers,
+  collegeOffers
+});
   }
   
   catch (err) {
@@ -93,7 +143,7 @@ app.get("/college-data", async (req, res) => {
 
     const response = await sheets.spreadsheets.values.get({
       spreadsheetId: SPREADSHEET_ID,
-      range: "stage_tracking!A2:O1000",
+      range: "stage_tracking!A2:O2000",
     });
 
     const rows = response.data.values || [];
@@ -143,7 +193,7 @@ app.get("/pipeline-data", async (req, res) => {
 
     const response = await sheets.spreadsheets.values.get({
       spreadsheetId: SPREADSHEET_ID,
-      range: "stage_tracking!A2:O1000",
+      range: "stage_tracking!A2:O2000",
     });
 
     const rows = response.data.values || [];
@@ -220,7 +270,7 @@ app.get("/forecast-data", async (req, res) => {
 
     const response = await sheets.spreadsheets.values.get({
       spreadsheetId: SPREADSHEET_ID,
-      range: "stage_tracking!A2:O1000",
+      range: "stage_tracking!A2:O2000",
     });
 
     const rows = response.data.values || [];
@@ -279,7 +329,7 @@ app.get("/job-demand-data", async (req, res) => {
 
     const response = await sheets.spreadsheets.values.get({
       spreadsheetId: SPREADSHEET_ID,
-     range: "job_demand!A2:F1000",
+     range: "job_demand!A2:F2000",
 
     });
 
@@ -330,6 +380,32 @@ app.get("/job-demand-data", async (req, res) => {
    START SERVER
 ========================= */
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+console.log("Running ETL scripts before starting server...");
+
+exec("python3 etl_job_upload.py", (err1, stdout1, stderr1) => {
+
+  if (err1) {
+    console.error("Job ETL Error:", err1);
+    return;
+  }
+
+  console.log("Job ETL Completed");
+
+  exec("python3 etl_stage_clean.py", (err2, stdout2, stderr2) => {
+
+    if (err2) {
+      console.error("Stage ETL Error:", err2);
+      return;
+    }
+
+    console.log("Stage ETL Completed");
+
+    app.listen(PORT, () => {
+      console.log(`Server running on http://localhost:${PORT}`);
+    });
+
+  });
+
 });
+
+

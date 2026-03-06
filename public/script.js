@@ -99,6 +99,7 @@ function loadSection(section, element) {
 
     <h3>Delayed Candidates (>7 Days)</h3>
     <ul id="delayedList"></ul>
+    
   `;
 
   fetch("/pipeline-data")
