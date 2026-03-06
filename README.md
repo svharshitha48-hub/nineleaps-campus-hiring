@@ -1,117 +1,101 @@
-Campus Hiring Analytics and
-Automation System
-Nineleaps Campus Hiring Analytics and Automation System
-Overview
-This project implements a full■stack recruitment analytics platform designed to monitor, analyze, anThe system centralizes recruitment data, automates candidate tracking, and provides analytical insighThe platform simulates how Talent Acquisition teams track candidates from registration through multipIt integrates automated data pipelines, operational dashboards, and analytical reporting to convert Technology Stack
-Frontend
-HTML
-CSS
-JavaScript
-Chart.js for visualization
-Backend
-Node.js
-Express.js
-REST APIs
-Data Storage
-Google Sheets used as a lightweight cloud database
-Data Engineering and ETL
-Python (Pandas) for data cleaning and transformation
-Selenium for job market data scraping
-Google Apps Script for workflow automation
-Analytics and Visualization
-Looker Studio dashboards
-Version Control
-Git and GitHub
-Key System Capabilities
-Candidate Pipeline Tracking
-The system automatically generates candidate identifiers and maintains recruitment stage tracking acOnline Test → R1 Interview → R2 Interview → Offer
-Recruiters can update candidate progress while the system monitors stage transitions and flags candidCampus Performance Analytics
-Recruitment performance can be analyzed across different colleges, including:
-Total candidate participation
-Offer conversion rate per campus
-College tier comparisons
-Target versus achieved hiring performance
+**Nineleaps Campus Hiring Analytics and
+Automation System**
+
+
+This project implements a full■stack recruitment analytics platform designed to track, analyze, and
+optimize the complete campus hiring lifecycle. The system centralizes recruitment data, automates
+candidate tracking, and generates analytical insights that help Talent Acquisition teams make
+data■driven hiring decisions.
+
+The platform simulates a real■world recruitment operations environment where candidates
+progress through multiple evaluation stages including online tests and interviews before final offer
+release. The system integrates automation, data engineering pipelines, operational dashboards,
+and analytical reporting to convert recruitment data into actionable intelligence.
+Technology Stack
+Layer Technologies Used
+Frontend HTML, CSS, JavaScript, Chart.js
+Backend Node.js, Express.js
+Data Storage Google Sheets (Cloud■based operational datastore)
+Data Engineering Python (Pandas), Selenium Web Scraper
+Automation Google Apps Script
+Analytics Looker Studio
+Version Control Git and GitHub
+Core Functional Modules
+Candidate Pipeline Management
+The system automatically generates unique candidate identifiers and tracks candidate progress
+through the recruitment pipeline. The stages included in the pipeline are:
+Online Test → R1 Interview → R2 Interview → Offer Release
+Recruiters can update candidate progress directly in the system while the platform continuously
+monitors stage transitions and flags candidates that remain in a stage longer than expected.
+Campus Performance Analytics
+The platform provides insights into hiring performance across participating colleges. Metrics include
+total candidate participation, offer conversion rates by college, and comparison across college tiers.
+This analysis helps recruitment teams identify institutions that consistently produce high■quality
+candidates.
 Hiring Funnel Analytics
-The dashboard visualizes candidate progression through each recruitment stage.
-It calculates conversion metrics such as test pass rate, R1 conversion, R2 conversion, and final offeThis helps identify recruitment bottlenecks and optimize screening strategies.
+A recruitment funnel dashboard visualizes candidate progression through each hiring stage. The
+system calculates conversion metrics such as test pass rate, R1 conversion rate, R2 conversion
+rate, and final offer rate. These metrics allow hiring teams to identify pipeline bottlenecks and
+optimize recruitment strategies.
 External Job Market Demand Analysis
-The system incorporates simulated job market data collected through automated scraping.
-This provides insights into industry demand by role and location, enabling recruiters to align campusHiring Forecasting Engine
-Based on existing pipeline conversion rates, the system estimates:
-Projected number of offers
-Required pipeline size to meet hiring targets
-Drop■off points across recruitment stages
-These metrics assist in planning hiring campaigns and adjusting recruitment strategy.
+The system integrates simulated job market data collected using automated web scraping. This
+dataset provides insights into industry demand across roles and locations. By combining this
+information with campus hiring data, organizations can align their recruitment strategy with broader
+market demand.
+Hiring Forecasting Engine
+Based on existing pipeline conversion rates, the forecasting module estimates the number of offers
+likely to be generated from the current pipeline. The system can also calculate the number of
+candidates required to reach specific hiring targets. This capability assists recruitment teams in
+planning future hiring campaigns.
 System Architecture
 Candidate Data Pipeline
-Google Form (Candidate Registration)
-↓
-raw_registration (Google Sheets)
-↓
-Google Apps Script Automation
-↓
-stage_tracking Sheet
-↓
-Python ETL Cleaning Pipeline
-↓
-cleaned_stage Dataset
-↓
-Node.js API Layer
-↓
-Web Dashboard and Looker Studio Analytics
-Job Market Data Pipeline
-Job Listings (Simulated Sources)
-↓
-Selenium Web Scraper
-↓
-CSV Dataset
-↓
-Python Data Processing Pipeline
-↓
-job_demand Sheet
-↓
-Market Demand Analytics Dashboard
-Automation
-The platform includes several automated workflows:
-Automatic candidate ID generation
-Candidate stage tracking updates
-Automated email notifications for offer release
-Data cleaning pipelines executed before dashboard refresh
-API■based data delivery to dashboards
+Google Form (Candidate Registration) → Raw Registration Dataset → Google Apps Script
+Automation → Stage Tracking Dataset → Python ETL Cleaning Pipeline → Cleaned Analytics
+Dataset → Node.js API Layer → Web Dashboard and Looker Studio Analytics
+External Job Market Data Pipeline
+Job Listings → Selenium Scraper → CSV Dataset → Python Data Processing Pipeline → Job
+Demand Dataset → Market Demand Analytics Dashboard
+Automation Workflows
+The system includes multiple automated workflows that reduce manual recruitment operations.
+These include automatic candidate ID generation, automated stage tracking updates, automated
+email notifications when offers are released, and ETL pipelines that prepare analytics■ready
+datasets before dashboard updates.
 Dashboard Modules
 Dashboard Overview
-Displays high■level recruitment metrics including total candidates, offers released, conversion rateCampus Performance
-Compares hiring results across participating colleges.
-Candidate Pipeline
-Displays stage■wise candidate counts and highlights delayed candidates.
-Job Market Demand
-Analyzes external hiring demand by role and location.
+Displays key hiring metrics including total candidates in the pipeline, number of offers released,
+conversion rates across stages, and hiring funnel visualization.
+Campus Performance
+Provides comparative analysis across colleges participating in the recruitment process.
+Candidate Pipeline Monitoring
+Displays stage■wise candidate counts and highlights candidates that are delayed in the
+recruitment pipeline.
+Job Market Demand Analysis
+Analyzes job market demand across roles and geographic locations using scraped datasets.
 Forecasting and Insights
-Provides predictive hiring insights and identifies pipeline inefficiencies.
+Predicts hiring outcomes based on pipeline conversion metrics and identifies potential recruitment
+bottlenecks.
+
+
 Running the Project Locally
-1. Install Node.js (version 18 or later recommended)
-Verify installation:
-node -v
-2. Clone the repository
+Step 1 – Install Node.js (version 18 or later recommended)
+Verify installation using the command: node -v
+Step 2 – Clone the repository
 git clone https://github.com/your-username/nineleaps-campus-hiring.git
-Navigate to the project directory:
+Step 3 – Navigate to the project directory
 cd nineleaps-campus-hiring
-3. Install project dependencies
+Step 4 – Install project dependencies
 npm install
-4. Configure Google API access
-Place the credentials.json file inside the project root directory.
-This file enables the application to connect to the Google Sheets API.
-5. Start the application
+Step 5 – Configure Google API credentials
+Place the credentials.json file in the project root directory to enable Google Sheets API access.
+Step 6 – Start the application
 node server.js
-The application will start at:
-http://localhost:3000
+The application will run locally at http://localhost:3000 where the recruitment dashboard can be
+accessed.
 Future Enhancements
-Potential improvements include:
-Migration from Google Sheets to a production database such as PostgreSQL or BigQuery
-Integration of machine learning models to predict candidate success probability
-Automated resume parsing and candidate ranking
-Interview scheduling automation
-Recruiter performance analytics
-Real■time alerts for recruitment pipeline delays
+Future development of the platform may include integration with production■grade databases such
+as PostgreSQL or BigQuery, machine learning models for candidate success prediction, automated
+resume parsing and ranking, interview scheduling automation, recruiter performance analytics, and
+real■time alerts for pipeline delays.
 License
-This project is intended for educational and demonstration purposes and showcases the integration of 
+This project is developed for educational and demonstration purposes to showcase the integration
+of data engineering, analytics, and full■stack development in recruitment intelligence systems.
